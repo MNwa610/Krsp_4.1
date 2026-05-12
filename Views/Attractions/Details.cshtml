@@ -1,0 +1,25 @@
+@model TouristGuide.Models.Attraction
+
+<a asp-controller="Cities" asp-action="Details" asp-route-id="@Model.CityId" class="btn btn-secondary mb-3">← Назад к городу</a>
+
+<h1>@Model.Name</h1>
+
+<img src="@Model.ImageUrl" width="300" />
+
+<p><strong>История:</strong> @Model.History</p>
+<p><strong>Часы работы:</strong> @Model.WorkingHours</p>
+
+@if (Model.Price.HasValue)
+{
+    <p><strong>Стоимость:</strong> @Model.Price руб.</p>
+}
+else
+{
+    <p><strong>Вход бесплатный</strong></p>
+}
+
+<a asp-controller="Cities"
+   asp-action="Details"
+   asp-route-id="@Model.CityId">
+   Назад к городу
+</a>

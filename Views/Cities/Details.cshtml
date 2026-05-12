@@ -1,0 +1,27 @@
+@model TouristGuide.Models.City
+<a asp-controller="Cities" asp-action="Index" class="btn btn-secondary mb-3">← Назад к списку городов</a>
+
+<h1>@Model.Name</h1>
+
+<img src="@Model.ImageUrl" width="300" />
+<img src="@Model.CoatOfArmsUrl" width="150" />
+
+<p><strong>Регион:</strong> @Model.Region</p>
+<p><strong>Население:</strong> @Model.Population</p>
+<p><strong>История:</strong> @Model.History</p>
+
+<h2>Достопримечательности</h2>
+
+@foreach (var attraction in Model.Attractions)
+{
+    <div style="border:1px solid gray; margin:10px; padding:10px;">
+        <h4>@attraction.Name</h4>
+        <img src="@attraction.ImageUrl" width="200" />
+        <p>@attraction.Description</p>
+        <a asp-controller="Attractions"
+           asp-action="Details"
+           asp-route-id="@attraction.Id">
+           Подробнее
+        </a>
+    </div>
+}

@@ -1,0 +1,23 @@
+@model IEnumerable<TouristGuide.Models.City>
+
+<h1>Список городов</h1>
+
+<form method="get">
+    <input type="text" name="search" placeholder="Поиск города..." />
+    <button type="submit">Поиск</button>
+</form>
+
+<div>
+@foreach (var city in Model)
+{
+    <div style="border:1px solid gray; margin:10px; padding:10px;">
+        <h3>@city.Name</h3>
+        <img src="@city.ImageUrl" width="200" />
+        <p>Регион: @city.Region</p>
+        <p>Население: @city.Population</p>
+        <a asp-action="Details" asp-route-id="@city.Id">
+            Подробнее
+        </a>
+    </div>
+}
+</div>
